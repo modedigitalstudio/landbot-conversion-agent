@@ -1,0 +1,45 @@
+<script>
+/* Landbot Conversion Agent · BLOG (shared agent for blog posts) · only after cookie consent (CookieFirst "functional")
+   code: github.com/modedigitalstudio/landbot-conversion-agent bundles/lb-awe-blog.js (webflow.io = staging branch, landbot.io = main)
+   Today: only the posts in POSTS. To turn it on for every post later: ALL = true (posts in EXCLUDE keep their own agent). */
+(function () {
+  var ALL = false;
+  var POSTS = ['agentic-seo', 'posicionamiento-en-ia', 'geo-seo',
+    'how-to-apply-for-whatsapp-business-api', 'activar-api-whatsapp-para-empresas', 'como-pedir-acesso-a-api-do-whatsapp-business'];
+  var EXCLUDE = ['black-friday-statistics', 'black-friday-customer-service', 'atencion-al-cliente-black-friday', 'atendimento-ao-cliente-black-friday',
+    'black-friday-chatbot', 'create-whatsapp-bot', 'whatsapp-api-pricing', 'reduce-whatsapp-api-costs'];   // posts with their own Conversion Agent
+  var m = location.pathname.match(/^\/(?:(?:es|pt-br|pt)\/blog|blog|blogposts-es|blogpost-pt)\/([^\/]+)\/?$/);   // landbot.io paths + webflow.io collection paths
+  if (!m || EXCLUDE.indexOf(m[1]) >= 0 || (!ALL && POSTS.indexOf(m[1]) < 0)) return;
+  var REF = /\.webflow\.io$/.test(location.hostname) ? 'staging' : 'main';
+  var SRC = 'https://cdn.jsdelivr.net/gh/modedigitalstudio/landbot-conversion-agent@' + REF + '/bundles/lb-awe-blog.js', done = false;
+  function ok() { var c = window.CookieFirst; return !!(c && c.hasConsented && c.consent && c.consent.functional); }
+  function country() {   // the visitor's country from Cloudflare (landbot.io is behind it); 1.5 s max, then the agent falls back to the time zone
+    return Promise.race([
+      fetch('/cdn-cgi/trace').then(function (r) { return r.text(); }).then(function (t) { var c = t.match(/^loc=([A-Z]{2})$/m); if (c && c[1] !== 'XX') window.LB_COUNTRY = c[1]; }),
+      new Promise(function (r) { setTimeout(r, 1500); })
+    ]).catch(function () {});
+  }
+  // Core Web Vitals: the agent never competes with the post. Nothing starts until the page has loaded; then it waits for the
+  // first scroll or for the browser to be idle (max 4 s), and the code runs in an idle slot too (INP: no long task on a tap).
+  var IDLE = window.requestIdleCallback || function (f) { return setTimeout(f, 200); };
+  function whenCalm(f) {
+    var fired = false;
+    function run() { if (fired) return; fired = true; window.removeEventListener('scroll', run); IDLE(f, { timeout: 2000 }); }
+    function arm() { window.addEventListener('scroll', run, { passive: true, once: true }); IDLE(run, { timeout: 4000 }); }
+    if (document.readyState === 'complete') arm(); else window.addEventListener('load', arm, { once: true });
+  }
+  function go() {
+    if (done || !ok() || document.getElementById('awe-launch')) return; done = true;   // another Conversion Agent already on the page: leave it alone
+    whenCalm(function () {
+      Promise.all([country(), fetch(SRC).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })]).then(function (res) {
+        IDLE(function () { var s = document.createElement('script'); s.type = 'module'; s.textContent = res[1]; document.body.appendChild(s); }, { timeout: 2000 });
+      }).catch(function (e) { done = false; console.warn('[lb-awe]', e); });
+    });
+  }
+  window.addEventListener('cf_init', go);
+  window.addEventListener('cf_consent', go);
+  window.addEventListener('cf_consent_loaded', go);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  setTimeout(go, 1500);
+})();
+</script>
