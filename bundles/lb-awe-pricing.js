@@ -1,4 +1,4 @@
-/* Landbot Conversion Agent Master · pricing (/pricing) · built 2026-11-24 */
+/* Landbot Conversion Agent Master · pricing (/pricing) · built 2026-12-10 */
 /* lb-journey · first-party record of how a visitor moves through the site, for the Conversion Agent's handoff.
    Runs on every page of the site. Records ONLY after analytics consent (CookieFirst "performance").
    Stores in this browser only (localStorage "lb-journey-v1"): referrer host, UTMs, landing page, pages with time and scroll,
@@ -1035,7 +1035,7 @@ const tierNow = () => (st.facts.country && !st.facts.country.guess ? geoOf(st.fa
 
 /* ---------- the advise component: the plan the agent names, priced like the page's own cards ---------- */
 /* WhatsApp add-on on Professional: +80/mo annual, +100/mo monthly → Professional WA 160 annual / 200 monthly (Fabo, 6-oct-2026; the page's own card still adds 100 on annual and shows 180) */
-const PRICES = { EUR: { s: '€', starter: [32, 40], pro: [80, 100], wa: [80, 100] }, USD: { s: '$', starter: [36, 45], pro: [88, 110], wa: [80, 100] } };
+const PRICES = { EUR: { s: '€', starter: [32, 40], pro: [80, 100], wa: [80, 100] }, USD: { s: '$', starter: [36, 45], pro: [88, 110], wa: [88, 110] } };
 const PLAN_COPY = {
   en: { free: ['Free', '100 chats/mo · 1 seat · full builder · WhatsApp test number'], starter: ['Starter', '500 chats/mo · 100 AI chats · 2 seats · AI agents · web'], pro: ['Professional', '2,500 chats/mo · 300 AI chats · 3 seats · HubSpot, Salesforce, Pipedrive · webhooks · no branding'],
     prowa: ['Professional + WhatsApp', '2,500 chats/mo · 500 AI chats · 1 WhatsApp number · CRM integrations'], biz: ['Business', 'Custom volume · 1 WhatsApp number included · 5+ seats · dedicated support · uptime SLA'],
@@ -1056,6 +1056,7 @@ function pickPlan() {
   return 'pro';
 }
 function maybePlan() {}   // on /pricing the agent names the plan ([[PLAN:x]]); no guess from the facts
+const CALL_GO = { en: 'Book a quick call', es: 'Agendar una llamada rápida en español', pt: 'Agendar uma ligação rápida em português' };
 function planCard(key) {
   const p = key || st.plan; if (!p) return;
   const C = PLAN_COPY[LANG], [name, inc] = C[p], P = PRICES[pageCur()] || PRICES.EUR, ann = pageBilling() === 'annual';
@@ -1063,8 +1064,14 @@ function planCard(key) {
   const price = p === 'biz' ? `<b style="font:700 22px/1 'DM Sans'">${esc(T.custom)}</b>`
     : p === 'free' ? `<b style="font:700 26px/1 'DM Sans'">${P.s}0</b><span class="awe-sub" style="display:inline">${esc(T.free0)}</span>`
     : `<b style="font:700 26px/1 'DM Sans'">${P.s}${ann ? pair[0] : pair[1]}</b><span class="awe-sub" style="display:inline">${esc(T.perMo)} · ${esc(ann ? T.annual : T.monthlyN)} · ${esc(ann ? T.monthlyP(P.s + pair[1]) : T.annualP(P.s + pair[0]))}</span>`;
+  /* 10-dic-2026: a quick call first (most visitors pick it), the trial as the alternative; free plan: start free first, the call as
+     the alternative; geo C: never the call, only starting free / the trial */
+  const call = `<button type="button" ${p === 'free' ? '' : 'class="awe-cta" '}data-awe-act="demo">${esc(CALL_GO[LANG] || CALL_GO.en)}</button>`;
+  const own = (cta) => `<a ${cta ? 'class="awe-cta" ' : ''}href="${tagUrl(SIGNUP)}" target="_blank" rel="noopener">${esc(p === 'free' ? T.freeGo : T.planGo)}</a>`;
   const go = p === 'biz' ? `<button type="button" class="awe-cta" data-awe-act="demo">${esc(T.bizGo)}</button>`
-    : `<a class="awe-cta" href="${tagUrl(SIGNUP)}" target="_blank" rel="noopener">${esc(p === 'free' ? T.freeGo : T.planGo)}</a>`;
+    : tierNow() === 'C' ? own(true)
+    : p === 'free' ? `${own(true)}<div class="awe-alt">${esc(T.or)} ${call}</div>`
+    : `${call}<div class="awe-alt">${esc(T.or)} ${own(false)}</div>`;
   const card = h(`<div class="awe-card awe-est"><span class="awe-tag">${esc(T.planH)}</span>
     <div style="font:700 17px/1.3 'DM Sans';color:var(--awe-ink)">${esc(name)}</div>
     <div style="margin:6px 0 4px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap">${price}</div>
@@ -1072,7 +1079,7 @@ function planCard(key) {
     <div class="awe-why"><b>${esc(T.planWhy)}:</b> ${esc(C.why[p])}</div>${go}${MOBILE && p !== 'biz' ? `<div class="awe-sub" style="margin-top:6px;text-align:center">${esc(T.mobHint)}</div>` : ''}
     <div class="awe-src" style="margin-top:8px"><button type="button" data-awe-point="compare"><em>${T.fromSite}</em>${esc(T.planSrc)}</button></div></div>`);
   if (st.planEl && st.planEl.isConnected) st.planEl.replaceWith(card); else push(card);
-  st.planEl = card; st.plan = p; st.nbaKey = 'build';   // the card carries its own next step: no second card under it
+  st.planEl = card; st.plan = p; st.nbaKey = p === 'biz' || (p !== 'free' && tierNow() !== 'C') ? 'demo' : 'build';   // the card carries its own next step: no second card under it
 }
 /* the visitor flips EUR/USD or monthly/annual on the page: the card follows */
 document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-lbp-currency], [data-lbp-billing]')) setTimeout(() => { if (st.planEl) planCard(); }, 60); });

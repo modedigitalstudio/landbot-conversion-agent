@@ -1,4 +1,4 @@
-/* Landbot Conversion Agent Master · home (/, /es, /pt-br) · built 2026-11-24 */
+/* Landbot Conversion Agent Master · home (/, /es, /pt-br) · built 2026-12-10 */
 /* lb-journey · first-party record of how a visitor moves through the site, for the Conversion Agent's handoff.
    Runs on every page of the site. Records ONLY after analytics consent (CookieFirst "performance").
    Stores in this browser only (localStorage "lb-journey-v1"): referrer host, UTMs, landing page, pages with time and scroll,
@@ -565,6 +565,39 @@ const FREE_N = nMap({ en: ['is it free', 'is landbot free', 'is there a free pla
 const CRM_N = nMap({ en: ['does it work with my crm', 'does it integrate with my crm', 'can i connect my crm'], es: ['funciona con mi crm', 'se integra con mi crm', 'puedo conectar mi crm'], pt: ['funciona com o meu crm', 'integra com o meu crm', 'posso conectar meu crm'] });
 const WAPRICE_N = nMap({ en: ['how much is the whatsapp plan', 'how much does the whatsapp plan cost', 'whatsapp plan price', 'how much does whatsapp cost'], es: ['cuanto cuesta el plan de whatsapp', 'precio del plan de whatsapp', 'cuanto cuesta whatsapp'], pt: ['quanto custa o plano de whatsapp', 'preco do plano de whatsapp', 'quanto custa o whatsapp'] });
 const SAFE_N = nMap({ en: ['is my data safe', 'is it secure', 'is it gdpr compliant'], es: ['mis datos estan seguros', 'estan seguros mis datos', 'es seguro', 'cumple el rgpd', 'cumple gdpr'], pt: ['meus dados estao seguros', 'os meus dados estao seguros', 'e seguro', 'cumpre o gdpr'] });
+/* "Closest customer case" chip (10-dic-2026): it promised "1 question" but went to the agent, which answered "I don't know your case yet".
+   Now the page asks the goal, shows two real stories (headlines from landbot.io/case-studies) and closes with a quick call or starting free. */
+/* "Turn website visitors into leads" (10-dic-2026): the most clicked chip got a brochure line and 14/14 left. Now: one question about
+   what they sell → the 3 questions THEIR agent would ask their visitors + one real case → quick call (or free). */
+const LEADQ_N = nMap({ en: ['i want to turn more of my website visitors into leads. how would landbot do it', 'i want to qualify leads on my website', 'i want more leads from my website'],
+  es: ['quiero convertir mas visitas de mi web en leads. como lo haria landbot', 'quiero cualificar leads en mi web', 'quiero mas leads de mi web'],
+  pt: ['quero transformar mais visitas do meu site em leads. como landbot faria isso', 'quero qualificar leads no meu site', 'quero mais leads do meu site'] });
+const LD_B2B_N = nMap({ en: ['services or b2b'], es: ['servicios o b2b'], pt: ['servicos ou b2b'] });
+const LD_RE_N = nMap({ en: ['real estate or bookings'], es: ['inmobiliaria o reservas'], pt: ['imoveis ou agendamentos'] });
+const LD_EDU_N = nMap({ en: ['courses or academies'], es: ['cursos o academias'], pt: ['cursos ou academias'] });
+const LD_OTHER_N = nMap({ en: ['something else'], es: ['otra cosa'], pt: ['outra coisa'] });
+/* "Map your first agent · 2 questions" (10-dic-2026): it promised 2 questions and the agent answered "start with leads if…"; 7/7 left.
+   Now: what would help most → leads (asks what they sell) / WhatsApp / support → their first agent in 3 steps + a case → quick call (or free). */
+const START_N = nMap({ en: ['help me pick where to start: website leads, whatsapp or support', 'map your first agent'], es: ['ayudame a elegir por donde empezar: leads en la web, whatsapp o soporte', 'disena tu primer agente'], pt: ['me ajuda a escolher por onde comecar: leads no site, whatsapp ou suporte', 'desenhe o seu primeiro agente'] });
+const ST_LEADS_N = nMap({ en: ['leads from my website'], es: ['leads desde mi web'], pt: ['leads pelo meu site'] });
+const ST_WA_N = nMap({ en: ['selling and booking on whatsapp'], es: ['vender y reservar por whatsapp'], pt: ['vender e agendar pelo whatsapp'] });
+const ST_SUP_N = nMap({ en: ['answering customers 24/7'], es: ['atender a tus clientes 24/7'], pt: ['atender clientes 24/7'] });
+const CASE_N = nMap({ en: ['which customer case is closest to mine', 'find a team like yours', 'get the case closest to yours', 'show me a similar customer'],
+  es: ['que caso de cliente se parece mas al mio', 'encuentra un equipo como el tuyo', 'el caso mas parecido al tuyo', 'casos de clientes parecidos'],
+  pt: ['qual caso de cliente e mais parecido com o meu', 'encontre um time como o seu', 'o caso mais parecido com o seu', 'casos de clientes parecidos'] });
+const CASE_LEADS_N = nMap({ en: ['leads on my website'], es: ['leads en mi web'], pt: ['leads no meu site'] });
+const CASE_WA_N = nMap({ en: ['sales or bookings on whatsapp'], es: ['ventas o reservas por whatsapp'], pt: ['vendas ou agendamentos no whatsapp'] });
+const CASE_SUP_N = nMap({ en: ['customer support'], es: ['atencion al cliente'], pt: ['atendimento ao cliente'] });
+/* "Which plan fits me?" (10-dic-2026): it promised "2 questions" and went to the agent. Now the page asks where (and the CRM for the website),
+   shows the plan card with the page's own prices and closes with a quick call or the free trial. */
+const PLAN_N = nMap({ en: ['which plan fits me', 'which plan fits you', 'which plan is right for me', 'what plan do i need'], es: ['que plan me encaja', 'que plan te encaja', 'que plan necesito', 'que plan me conviene'], pt: ['qual plano encaixa para mim', 'qual plano encaixa para voce', 'qual plano eu preciso', 'qual plano e melhor para mim'] });
+const PL_WEB_N = nMap({ en: ['on my website'], es: ['en mi web'], pt: ['no meu site'] });
+const PL_WA_N = nMap({ en: ['on whatsapp'], es: ['en whatsapp'], pt: ['no whatsapp'] });
+const PL_BOTH_N = nMap({ en: ['both'], es: ['en los dos'], pt: ['nos dois'] });
+const PL_EXP_N = nMap({ en: ['just exploring'], es: ['solo estoy explorando'], pt: ['so estou explorando'] });
+const PL_CRM_N = nMap({ en: ['yes, with my crm'], es: ['si, con mi crm'], pt: ['sim, com o meu crm'] });
+const PL_NOCRM_N = nMap({ en: ['no crm'], es: ['sin crm'], pt: ['sem crm'] });
+const CASE_OTHER_N = nMap({ en: ['something else'], es: ['otra cosa'], pt: ['outra coisa'] });
 const HELP_NOTE = '(They already saw the overview of what Landbot does: do not repeat it.)';
 /* the three follow-ups of "How can Landbot help me?" also answer from the page (17-nov-2026: through the agent they took 16-25 s).
    Facts only from the agent's KNOWLEDGE (customer stories, integrations, plans). No prices here: the site shows EUR or USD by country. */
@@ -624,12 +657,136 @@ const SAFE = {
   es: { a: 'Sí. Landbot cumple el **RGPD** y tiene la certificación **SOC 2**, con **alojamiento en la UE**.\nTus chats no se usan para entrenar modelos de IA.', f: ['Reservar una demo', '¿Es gratis?'] },
   pt: { a: 'Sim. Landbot cumpre o **GDPR** e tem a certificação **SOC 2**, com **hospedagem na UE**.\nOs seus chats não são usados para treinar modelos de IA.', f: ['Agendar uma demo', 'É grátis?'] }
 };
+const CASEQ = {
+  en: { a: 'Tell me what you want to achieve and I’ll show you the customer closest to you.', f: ['Leads on my website', 'Sales or bookings on WhatsApp', 'Customer support', 'Something else'] },
+  es: { a: 'Dime qué quieres conseguir y te enseño el cliente más parecido a ti.', f: ['Leads en mi web', 'Ventas o reservas por WhatsApp', 'Atención al cliente', 'Otra cosa'] },
+  pt: { a: 'Me diga o que você quer conseguir e eu mostro o cliente mais parecido com você.', f: ['Leads no meu site', 'Vendas ou agendamentos no WhatsApp', 'Atendimento ao cliente', 'Outra coisa'] }
+};
+const CASE_LEADS = {
+  en: { a: 'Two teams that use Landbot to turn website visits into leads:\n1. **Lead Laundry**: **+35% conversion** with web chatbots, keeping a low cost per lead. [See the case](https://landbot.io/case-studies/lead-laundry)\n2. **Conversational Design**: **+40% lead conversion**. [See the case](https://landbot.io/case-studies/conversational-design)', f: [], close: true },
+  es: { a: 'Dos equipos que usan Landbot para convertir visitas de su web en leads:\n1. **Lead Laundry**: **+35 % de conversión** con chatbots en su web, manteniendo bajo el coste por lead. [Ver el caso](https://landbot.io/case-studies/lead-laundry)\n2. **Conversational Design**: **+40 % de conversión de leads**. [Ver el caso](https://landbot.io/case-studies/conversational-design)', f: [], close: true },
+  pt: { a: 'Dois times que usam Landbot para transformar visitas do site em leads:\n1. **Lead Laundry**: **+35% de conversão** com chatbots no site, mantendo baixo o custo por lead. [Ver o caso](https://landbot.io/case-studies/lead-laundry)\n2. **Conversational Design**: **+40% de conversão de leads**. [Ver o caso](https://landbot.io/case-studies/conversational-design)', f: [], close: true }
+};
+const CASE_WA = {
+  en: { a: 'Two teams selling and booking on WhatsApp with Landbot:\n1. **Choices** (real estate, UK): an AI agent books viewings 24/7 and raised conversion to **9%**. [See the case](https://landbot.io/case-studies/choices)\n2. **Hash Ads**: **+60% trials** for a football academy through a WhatsApp chatbot. [See the case](https://landbot.io/case-studies/hash-ads)', f: [], close: true },
+  es: { a: 'Dos equipos que venden y reservan por WhatsApp con Landbot:\n1. **Choices** (inmobiliaria, Reino Unido): un agente de IA agenda visitas 24/7 y subió la conversión al **9 %**. [Ver el caso](https://landbot.io/case-studies/choices)\n2. **Hash Ads**: **+60 % de pruebas** para una academia de fútbol con un chatbot de WhatsApp. [Ver el caso](https://landbot.io/case-studies/hash-ads)', f: [], close: true },
+  pt: { a: 'Dois times que vendem e agendam pelo WhatsApp com Landbot:\n1. **Choices** (imobiliária, Reino Unido): um agente de IA agenda visitas 24/7 e elevou a conversão para **9%**. [Ver o caso](https://landbot.io/case-studies/choices)\n2. **Hash Ads**: **+60% de aulas experimentais** para uma academia de futebol com um chatbot de WhatsApp. [Ver o caso](https://landbot.io/case-studies/hash-ads)', f: [], close: true }
+};
+const CASE_SUP = {
+  en: { a: 'Two teams that answer their customers with Landbot:\n1. **CASFID**: **70% fewer support requests**. [See the case](https://landbot.io/case-studies/casfid)\n2. **Allianz**: **90% positive customer reviews**. [See the case](https://landbot.io/case-studies/allianz)', f: [], close: true },
+  es: { a: 'Dos equipos que atienden a sus clientes con Landbot:\n1. **CASFID**: **70 % menos solicitudes de soporte**. [Ver el caso](https://landbot.io/case-studies/casfid)\n2. **Allianz**: **90 % de valoraciones positivas** de sus clientes. [Ver el caso](https://landbot.io/case-studies/allianz)', f: [], close: true },
+  pt: { a: 'Dois times que atendem os seus clientes com Landbot:\n1. **CASFID**: **70% menos solicitações de suporte**. [Ver o caso](https://landbot.io/case-studies/casfid)\n2. **Allianz**: **90% de avaliações positivas** dos clientes. [Ver o caso](https://landbot.io/case-studies/allianz)', f: [], close: true }
+};
+const CASE_OTHER = {
+  en: { a: 'Tell me in one line what your business does and what you want to improve, and I’ll find the closest case.', f: [] },
+  es: { a: 'Cuéntame en una frase a qué se dedica tu negocio y qué quieres mejorar, y te busco el caso más parecido.', f: [] },
+  pt: { a: 'Me conte em uma frase o que o seu negócio faz e o que você quer melhorar, e eu procuro o caso mais parecido.', f: [] }
+};
+const PLANQ = {
+  en: { a: 'Two quick questions and I’ll tell you. Where do you want your agent?', f: ['On my website', 'On WhatsApp', 'Both', 'Just exploring'] },
+  es: { a: 'Dos preguntas rápidas y te lo digo. ¿Dónde quieres tu agente?', f: ['En mi web', 'En WhatsApp', 'En los dos', 'Solo estoy explorando'] },
+  pt: { a: 'Duas perguntas rápidas e eu te digo. Onde você quer o seu agente?', f: ['No meu site', 'No WhatsApp', 'Nos dois', 'Só estou explorando'] }
+};
+const PLANQ2 = {
+  en: { a: 'Does it need to connect to your CRM (HubSpot, Salesforce, Pipedrive…)?', f: ['Yes, with my CRM', 'No CRM'] },
+  es: { a: '¿Necesitas conectarlo a tu CRM (HubSpot, Salesforce, Pipedrive…)?', f: ['Sí, con mi CRM', 'Sin CRM'] },
+  pt: { a: 'Precisa conectar ao seu CRM (HubSpot, Salesforce, Pipedrive…)?', f: ['Sim, com o meu CRM', 'Sem CRM'] }
+};
+const PLAN_STARTER = {
+  en: { a: '**Starter** is enough to launch: your website agent with AI chats, no CRM needed.', f: [], plan: 'starter', close: 'plan' },
+  es: { a: '**Starter** te basta para lanzar: tu agente en la web con chats de IA, sin CRM.', f: [], plan: 'starter', close: 'plan' },
+  pt: { a: '**Starter** é suficiente para lançar: o seu agente no site com chats de IA, sem CRM.', f: [], plan: 'starter', close: 'plan' }
+};
+const PLAN_PRO = {
+  en: { a: '**Professional** is the one for you: your website agent connected to your CRM, with room to grow.', f: [], plan: 'pro', close: 'plan' },
+  es: { a: '**Professional** es el tuyo: tu agente en la web conectado a tu CRM, con margen para crecer.', f: [], plan: 'pro', close: 'plan' },
+  pt: { a: '**Professional** é o seu: o seu agente no site conectado ao seu CRM, com espaço para crescer.', f: [], plan: 'pro', close: 'plan' }
+};
+const PLAN_PROWA = {
+  en: { a: '**Professional + WhatsApp** is the one: your own WhatsApp number plus your website, with CRM integrations.', f: [], plan: 'prowa', close: 'plan' },
+  es: { a: '**Professional + WhatsApp** es el tuyo: tu propio número de WhatsApp y tu web, con integraciones de CRM.', f: [], plan: 'prowa', close: 'plan' },
+  pt: { a: '**Professional + WhatsApp** é o seu: o seu próprio número de WhatsApp e o seu site, com integrações de CRM.', f: [], plan: 'prowa', close: 'plan' }
+};
+const PLAN_FREE = {
+  en: { a: 'Start on **Free**: build and test your agent without paying. When you need AI chats, Starter adds them.', f: [], plan: 'free', close: 'free' },
+  es: { a: 'Empieza con **Free**: monta y prueba tu agente sin pagar. Cuando necesites chats de IA, Starter los añade.', f: [], plan: 'free', close: 'free' },
+  pt: { a: 'Comece com o **Free**: monte e teste o seu agente sem pagar. Quando precisar de chats de IA, o Starter inclui.', f: [], plan: 'free', close: 'free' }
+};
+const PLAN_UI = {
+  en: { why: 'In a quick call the team confirms the plan and volume for your case. Prefer to try on your own? 14-day free trial, no card.', own: 'Start my free trial', whyFree: 'Build your first agent free today. Want a hand? The team can help you in a quick call.', free: 'Start free' },
+  es: { why: 'En una llamada rápida el equipo confirma el plan y el volumen para tu caso. ¿Prefieres probar por tu cuenta? 14 días de prueba gratis, sin tarjeta.', own: 'Empezar mi prueba gratis', whyFree: 'Crea tu primer agente gratis hoy. ¿Quieres una mano? El equipo te ayuda en una llamada rápida.', free: 'Empezar gratis' },
+  pt: { why: 'Em uma ligação rápida o time confirma o plano e o volume para o seu caso. Prefere testar por conta própria? 14 dias de teste grátis, sem cartão.', own: 'Começar meu teste grátis', whyFree: 'Crie o seu primeiro agente grátis hoje. Quer uma ajuda? O time te ajuda em uma ligação rápida.', free: 'Começar grátis' }
+};
+const LEADSQ = {
+  en: { a: 'Let’s look at it with your business, not in theory. What do you sell?', f: ['Services or B2B', 'Real estate or bookings', 'Courses or academies', 'Something else'] },
+  es: { a: 'Veámoslo con tu negocio, no en teoría. ¿Qué vendes?', f: ['Servicios o B2B', 'Inmobiliaria o reservas', 'Cursos o academias', 'Otra cosa'] },
+  pt: { a: 'Vamos ver com o seu negócio, não na teoria. O que você vende?', f: ['Serviços ou B2B', 'Imóveis ou agendamentos', 'Cursos ou academias', 'Outra coisa'] }
+};
+const LEADS_B2B = {
+  en: { a: 'Instead of a form, your agent would ask each visitor:\n1. **What do you need?** (in their own words)\n2. **How big is your team / budget?**\n3. **When do you want to start?**\nGood fits book a call with your team in the chat; the rest get the right info. Every lead lands in your CRM.', f: [], close: 'lead', after: 'Like **Lead Laundry**: **+35% conversion** with web chatbots, keeping a low cost per lead. [See the case](https://landbot.io/case-studies/lead-laundry)' },
+  es: { a: 'En vez de un formulario, tu agente preguntaría a cada visita:\n1. **¿Qué necesitas?** (con sus palabras)\n2. **¿Qué tamaño de equipo / presupuesto tienes?**\n3. **¿Cuándo quieres empezar?**\nLos que encajan reservan una llamada con tu equipo en el chat; el resto recibe la info adecuada. Cada lead llega a tu CRM.', f: [], close: 'lead', after: 'Como **Lead Laundry**: **+35 % de conversión** con chatbots en su web, manteniendo bajo el coste por lead. [Ver el caso](https://landbot.io/case-studies/lead-laundry)' },
+  pt: { a: 'Em vez de um formulário, o seu agente perguntaria a cada visita:\n1. **Do que você precisa?** (com as palavras dela)\n2. **Qual o tamanho do time / orçamento?**\n3. **Quando quer começar?**\nQuem encaixa agenda uma ligação com o seu time no chat; o resto recebe a informação certa. Cada lead chega ao seu CRM.', f: [], close: 'lead', after: 'Como a **Lead Laundry**: **+35% de conversão** com chatbots no site, mantendo baixo o custo por lead. [Ver o caso](https://landbot.io/case-studies/lead-laundry)' }
+};
+const LEADS_RE = {
+  en: { a: 'Your agent would ask each visitor:\n1. **Buy or rent, and where?**\n2. **What budget?**\n3. **When can you visit?**\nThen it books the viewing in the chat, day or night, and sends the lead to your team.', f: [], close: 'lead', after: 'Like **Choices** (real estate, UK): an AI agent books viewings 24/7 and raised conversion to **9%**. [See the case](https://landbot.io/case-studies/choices)' },
+  es: { a: 'Tu agente preguntaría a cada visita:\n1. **¿Comprar o alquilar, y dónde?**\n2. **¿Qué presupuesto?**\n3. **¿Cuándo puedes visitarlo?**\nY agenda la visita en el chat, de día o de noche, y pasa el lead a tu equipo.', f: [], close: 'lead', after: 'Como **Choices** (inmobiliaria, Reino Unido): un agente de IA agenda visitas 24/7 y subió la conversión al **9 %**. [Ver el caso](https://landbot.io/case-studies/choices)' },
+  pt: { a: 'O seu agente perguntaria a cada visita:\n1. **Comprar ou alugar, e onde?**\n2. **Qual orçamento?**\n3. **Quando pode visitar?**\nE agenda a visita no chat, de dia ou de noite, e passa o lead para o seu time.', f: [], close: 'lead', after: 'Como a **Choices** (imóveis, Reino Unido): um agente de IA agenda visitas 24/7 e elevou a conversão para **9%**. [Ver o caso](https://landbot.io/case-studies/choices)' }
+};
+const LEADS_EDU = {
+  en: { a: 'Your agent would ask each visitor:\n1. **Which course or level?**\n2. **For you or for someone else (age)?**\n3. **When would you like to start?**\nThen it books a trial class or a call in the chat and sends the lead to your team, on the web or WhatsApp.', f: [], close: 'lead', after: 'Like **Hash Ads**: **+60% trials** for a football academy through a WhatsApp chatbot. [See the case](https://landbot.io/case-studies/hash-ads)' },
+  es: { a: 'Tu agente preguntaría a cada visita:\n1. **¿Qué curso o nivel?**\n2. **¿Para ti o para otra persona (edad)?**\n3. **¿Cuándo te gustaría empezar?**\nY reserva una clase de prueba o una llamada en el chat y pasa el lead a tu equipo, en la web o por WhatsApp.', f: [], close: 'lead', after: 'Como **Hash Ads**: **+60 % de pruebas** para una academia de fútbol con un chatbot de WhatsApp. [Ver el caso](https://landbot.io/case-studies/hash-ads)' },
+  pt: { a: 'O seu agente perguntaria a cada visita:\n1. **Qual curso ou nível?**\n2. **Para você ou para outra pessoa (idade)?**\n3. **Quando gostaria de começar?**\nE agenda uma aula experimental ou uma ligação no chat e passa o lead para o seu time, no site ou no WhatsApp.', f: [], close: 'lead', after: 'Como a **Hash Ads**: **+60% de testes** para uma academia de futebol com um chatbot de WhatsApp. [Ver o caso](https://landbot.io/case-studies/hash-ads)' }
+};
+const LEADS_OTHER = {
+  en: { a: 'Tell me in one sentence what you sell and to whom, and I’ll show you the questions your agent would ask your visitors.', f: [] },
+  es: { a: 'Cuéntame en una frase qué vendes y a quién, y te enseño las preguntas que tu agente haría a tus visitas.', f: [] },
+  pt: { a: 'Me conta em uma frase o que você vende e para quem, e eu mostro as perguntas que o seu agente faria às suas visitas.', f: [] }
+};
+const LEADS_NOTE = '(They want more leads from their website and just told you what they sell. Answer in this shape, short: "Instead of a form, your agent would ask each visitor:" then 3 numbered questions written for THEIR business, then one line on what happens next (books a call / sends the lead to their team or CRM). Then offer a quick call where the team shows it set up for their case, or starting free.)';
+const LEAD_UI = {
+  en: { why: 'In a quick call the team sketches this agent for your business and tells you what it would take. Prefer to try on your own? Start free.' },
+  es: { why: 'En una llamada rápida el equipo te dibuja este agente para tu negocio y te dice qué haría falta. ¿Prefieres probar por tu cuenta? Empieza gratis.' },
+  pt: { why: 'Em uma ligação rápida o time desenha este agente para o seu negócio e diz o que seria preciso. Prefere testar por conta própria? Comece grátis.' }
+};
+const STARTQ = {
+  en: { a: 'Let’s map your first agent. What would help your business most right now?', f: ['Leads from my website', 'Selling and booking on WhatsApp', 'Answering customers 24/7'] },
+  es: { a: 'Diseñemos tu primer agente. ¿Qué ayudaría más a tu negocio ahora mismo?', f: ['Leads desde mi web', 'Vender y reservar por WhatsApp', 'Atender a tus clientes 24/7'] },
+  pt: { a: 'Vamos desenhar o seu primeiro agente. O que mais ajudaria o seu negócio agora?', f: ['Leads pelo meu site', 'Vender e agendar pelo WhatsApp', 'Atender clientes 24/7'] }
+};
+const START_WA = {
+  en: { a: 'Your first agent, on your WhatsApp number:\n1. **Answers** product, price and availability questions from your own info.\n2. **Asks** what they need and when, and **books** or takes the order.\n3. **Hands over** to your team with the whole chat when a person is needed.', f: [], close: 'lead', after: 'Like **Choices** (real estate, UK): an AI agent books viewings 24/7 and raised conversion to **9%**. [See the case](https://landbot.io/case-studies/choices)' },
+  es: { a: 'Tu primer agente, en tu número de WhatsApp:\n1. **Responde** dudas de producto, precio y disponibilidad con tu propia info.\n2. **Pregunta** qué necesitan y cuándo, y **agenda** o toma el pedido.\n3. **Pasa** la conversación a tu equipo, con todo el chat, cuando hace falta una persona.', f: [], close: 'lead', after: 'Como **Choices** (inmobiliaria, Reino Unido): un agente de IA agenda visitas 24/7 y subió la conversión al **9 %**. [Ver el caso](https://landbot.io/case-studies/choices)' },
+  pt: { a: 'O seu primeiro agente, no seu número de WhatsApp:\n1. **Responde** dúvidas de produto, preço e disponibilidade com as suas informações.\n2. **Pergunta** o que precisam e quando, e **agenda** ou registra o pedido.\n3. **Passa** a conversa para o seu time, com todo o chat, quando é preciso uma pessoa.', f: [], close: 'lead', after: 'Como a **Choices** (imóveis, Reino Unido): um agente de IA agenda visitas 24/7 e elevou a conversão para **9%**. [Ver o caso](https://landbot.io/case-studies/choices)' }
+};
+const START_SUP = {
+  en: { a: 'Your first agent, on your website or WhatsApp:\n1. **Answers** your most repeated questions 24/7, from your help center or docs.\n2. **Asks** for the order or account number when it needs it.\n3. **Hands over** to a person with the whole chat, so nobody asks twice.', f: [], close: 'lead', after: 'Like **CASFID**: **70% fewer support requests**. [See the case](https://landbot.io/case-studies/casfid)' },
+  es: { a: 'Tu primer agente, en tu web o en WhatsApp:\n1. **Responde** tus preguntas más repetidas 24/7, con tu centro de ayuda o tus documentos.\n2. **Pide** el número de pedido o de cuenta cuando lo necesita.\n3. **Pasa** a una persona con todo el chat, para que nadie pregunte dos veces.', f: [], close: 'lead', after: 'Como **CASFID**: **70 % menos solicitudes de soporte**. [Ver el caso](https://landbot.io/case-studies/casfid)' },
+  pt: { a: 'O seu primeiro agente, no site ou no WhatsApp:\n1. **Responde** as perguntas mais repetidas 24/7, com a sua central de ajuda ou documentos.\n2. **Pede** o número do pedido ou da conta quando precisa.\n3. **Passa** para uma pessoa com todo o chat, para ninguém perguntar duas vezes.', f: [], close: 'lead', after: 'Como a **CASFID**: **70% menos solicitações de suporte**. [Ver o caso](https://landbot.io/case-studies/casfid)' }
+};
+const START_NOTE = '(They asked to map their first agent and just told you their business or goal. Answer in this shape, short: "Your first agent would:" then 3 numbered steps written for THEIR business, then offer a quick call where the team shows it set up for their case (in their language), or starting free.)';
+const CASE_NOTE = '(They asked for the customer case closest to theirs. Pick the ONE customer story that fits their business, with its number, then offer a quick call with the team to apply it to their case, or starting free.)';
+const CASE_UI = {
+  en: { why: 'In a quick call the team shows you how to apply it to your case. Prefer to try on your own? Start free.', call: 'Book a quick call', own: 'Try it free on my own', whyC: 'Build it yourself for free: start from a template or the AI Copilot, live in about 15 minutes.' },
+  es: { why: 'En una llamada rápida el equipo te enseña cómo aplicarlo a tu caso. ¿Prefieres probar por tu cuenta? Empieza gratis.', call: 'Agendar una llamada rápida en español', own: 'Probarlo gratis por mi cuenta', whyC: 'Créalo tú mismo gratis: parte de una plantilla o del AI Copilot, listo en unos 15 minutos.' },
+  pt: { why: 'Em uma ligação rápida o time mostra como aplicar isso ao seu caso. Prefere testar por conta própria? Comece grátis.', call: 'Agendar uma ligação rápida em português', own: 'Testar grátis por conta própria', whyC: 'Crie você mesmo grátis: comece com um template ou com o AI Copilot, pronto em cerca de 15 minutos.' }
+};
+/* the close after a customer case: a quick call first (most visitors pick it), starting free as the alternative. geo C: starting free only. */
+function caseClose(kind) {
+  const cu = CASE_UI[LANG] || CASE_UI.en, pu = PLAN_UI[LANG] || PLAN_UI.en, c = tierNow() === 'C', fr = kind === 'free';
+  const u = kind === 'lead' ? { ...cu, why: (LEAD_UI[LANG] || LEAD_UI.en).why } : kind === 'plan' ? { why: pu.why, whyC: cu.whyC, call: cu.call, own: pu.own } : fr ? { why: pu.whyFree, whyC: cu.whyC, call: cu.call, own: pu.free } : cu;
+  thread.querySelectorAll('.awe-nba').forEach((x) => x.remove());
+  st.nbaKey = c || fr ? 'build' : 'demo';
+  const own = `<a ${c || fr ? 'class="awe-cta" ' : ''}href="${tagUrl(SIGNUP)}" target="_blank" rel="noopener">${esc(u.own)}</a>`;
+  push(h(`<div class="awe-card awe-nba"><span class="awe-tag act">${esc(T.nba)}</span>
+    <div class="awe-why" style="margin-top:0">${esc(c ? u.whyC : u.why)}</div>
+    ${c ? own : fr ? `${own}<div class="awe-alt">${esc(T.or)} <button type="button" data-awe-act="demo">${esc(u.call)}</button></div>` : `<button type="button" class="awe-cta" data-awe-act="demo">${esc(u.call)}</button><div class="awe-alt">${esc(T.or)} ${own}</div>`}</div>`));
+}
 const BWAI_NOTE = '(They already saw the Build with AI steps and link: do not repeat them.)';   // short: the agent fails on long messages
 /* a fixed answer drawn by the page: the session may start meanwhile, and only a new visitor message stops it.
    A numbered list stays in one bubble; every other line is its own bubble. */
 async function fixedAnswer(c, strip, tpl) {
   const seq = st.userSeq, live = () => seq === st.userSeq, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, bubbles = [];
-  const text = typeof c.a === 'function' ? c.a() : c.a;   // the WhatsApp price is computed (EUR or USD)
+  const text = (typeof c.a === 'function' ? c.a() : c.a) + (c.after ? '\n' + c.after : '');   // the WhatsApp price is computed (EUR or USD); after = the matching case, its own bubble
   text.split('\n').forEach((l) => { const item = /^\d+[.)]\s/.test(l), prev = bubbles[bubbles.length - 1]; if (item && prev && prev.list) prev.lines.push(l); else bubbles.push({ list: item, lines: [l] }); });
   for (let i = 0; i < bubbles.length; i++) {
     if (i > 0 && !reduce) { const dots = push(h(thinkHTML(''))); await sleep(450); dots.remove(); }
@@ -644,6 +801,7 @@ async function fixedAnswer(c, strip, tpl) {
   if (!live()) return;
   const fx = tierNow() === 'C' ? c.f.filter((x) => !BOOK_N.has(normQ(x))) : c.f;   // geo C: never offer the demo or sales (they can still ask for it)
   repliesEl.innerHTML = fx.map((x) => `<button type="button" class="awe-chip" data-awe-say="${esc(x)}">${esc(x)}</button>`).join('');
+  if (c.close) caseClose(c.close);
 }
 const MAX_MSG = 700;   // longer messages made the agent fail ('something went wrong'): 750 worked, 900 failed on 30-oct; Sales asked for a cap
 async function say(text, payload) {
@@ -669,12 +827,23 @@ async function say(text, payload) {
   const fast = !payload && BOOK_N.has(normQ(q));
   if (fast) { fastStart(); setWorking(null); bookCard(); }
   const nq = normQ(q), FIXED = [[BWAI_N, BWAI, BWAI_NOTE, true], [HELP_N, HELP, HELP_NOTE, false], [LEADS_N, LEADS, fNote('Landbot for leads'), true], [WAPP_N, WAPP, fNote('Landbot on WhatsApp'), true], [SUPP_N, SUPP, fNote('Landbot for support'), true],
-    [AIS_N, AIS, fNote('which AI tools work with Landbot'), false], [FREE_N, FREE, fNote('the Free plan and the trial'), false], [CRM_N, CRM, fNote('the CRM integrations'), false], [WAPRICE_N, WAPRICE, fNote('the WhatsApp plan price'), false], [SAFE_N, SAFE, fNote('security (GDPR, SOC 2, EU hosting)'), false]];
+    [AIS_N, AIS, fNote('which AI tools work with Landbot'), false], [FREE_N, FREE, fNote('the Free plan and the trial'), false], [CRM_N, CRM, fNote('the CRM integrations'), false], [WAPRICE_N, WAPRICE, fNote('the WhatsApp plan price'), false], [SAFE_N, SAFE, fNote('security (GDPR, SOC 2, EU hosting)'), false],
+    [CASE_N, CASEQ, '', false], [PLAN_N, PLANQ, '', false], [LEADQ_N, LEADSQ, '', false], [START_N, STARTQ, '', false],
+    ...(st.ask !== 'start' ? [] : [[ST_LEADS_N, LEADSQ, '', false], [ST_WA_N, START_WA, fNote('their first WhatsApp agent in 3 steps and the Choices case'), false], [ST_SUP_N, START_SUP, fNote('their first support agent in 3 steps and the CASFID case'), false]]),
+    ...(st.ask !== 'leads' ? [] : [[LD_B2B_N, LEADS_B2B, fNote('what their lead agent would ask B2B visitors, and the Lead Laundry case'), false], [LD_RE_N, LEADS_RE, fNote('what their lead agent would ask real-estate visitors, and the Choices case'), false], [LD_EDU_N, LEADS_EDU, fNote('what their lead agent would ask course or academy visitors, and the Hash Ads case'), false], [LD_OTHER_N, LEADS_OTHER, LEADS_NOTE, false]]),
+    ...(st.ask !== 'plan1' ? [] : [[PL_WEB_N, PLANQ2, '', false], [PL_WA_N, PLAN_PROWA, fNote('the plan that fits them: Professional + WhatsApp, with its price card'), false], [PL_BOTH_N, PLAN_PROWA, fNote('the plan that fits them: Professional + WhatsApp, with its price card'), false], [PL_EXP_N, PLAN_FREE, fNote('the Free plan as their starting point'), false]]),
+    ...(st.ask !== 'plan2' ? [] : [[PL_CRM_N, PLAN_PRO, fNote('the plan that fits them: Professional, with its price card'), false], [PL_NOCRM_N, PLAN_STARTER, fNote('the plan that fits them: Starter, with its price card'), false]]),
+    ...(st.ask !== 'case' ? [] : [[CASE_LEADS_N, CASE_LEADS, fNote('two lead-generation customer stories (Lead Laundry, Conversational Design)'), false], [CASE_WA_N, CASE_WA, fNote('two WhatsApp customer stories (Choices, Hash Ads)'), false], [CASE_SUP_N, CASE_SUP, fNote('two support customer stories (CASFID, Allianz)'), false], [CASE_OTHER_N, CASE_OTHER, CASE_NOTE, false]])];   // the case buttons count only right after the case question
   const hit = payload ? null : FIXED.find(([m]) => m.has(nq)), fixed = hit && [hit[1], hit[2], hit[3], hit[0].get(nq)];
   if (fixed) {
+    st.ask = fixed[0] === STARTQ ? 'start' : fixed[0] === LEADSQ ? 'leads' : fixed[0] === LEADS_OTHER ? 'leadsx' : fixed[0] === CASEQ ? 'case' : fixed[0] === PLANQ ? 'plan1' : fixed[0] === PLANQ2 ? 'plan2' : '';
     if (fixed[3] !== LANG && DICT[fixed[3]]) { LANG = fixed[3]; T = DICT[LANG]; paint(); }   // same switch as followLang()
     st.fixedNote = fixed[1]; setWorking(null); fixedAnswer(fixed[0][LANG] || fixed[0].en, fixed[2], fixed[0].tpl); return;
   }   // answered here, nothing sent to the agent
+  if (st.ask === 'case' && !payload) { st.fixedNote = CASE_NOTE; }
+  if ((st.ask === 'leads' || st.ask === 'leadsx') && !payload) { st.fixedNote = LEADS_NOTE; }
+  if (st.ask === 'start' && !payload) { st.fixedNote = START_NOTE; }   // they typed what they sell   // they typed their business right after the case question
+  st.ask = '';
   let out = q;
   if (!st.ctxSent && !payload) { st.ctxSent = true; out = contextLine() + '\n\n' + q; }
   if (st.fixedNote && !payload) { out = out.slice(0, out.length - q.length) + st.fixedNote + '\n' + q; st.fixedNote = ''; }   // after the context line, right before their words
@@ -1006,7 +1175,7 @@ function editFact(btn) {
 const tierNow = () => (st.facts.country && !st.facts.country.guess ? geoOf(st.facts.country.cc) : GEO.tier);
 
 /* ---------- the advise component: the plan that fits, from landbot.io/pricing ---------- */
-const PRICE = EUR ? { s: '€', starter: [32, 40], pro: [80, 100], wa: [80, 100] } : { s: '$', starter: [36, 45], pro: [88, 110], wa: [80, 100] };   // WhatsApp add-on: +100/mo monthly, +80/mo annual (Professional WA €160 annual on landbot.io/pricing)
+const PRICE = EUR ? { s: '€', starter: [32, 40], pro: [80, 100], wa: [80, 100] } : { s: '$', starter: [36, 45], pro: [88, 110], wa: [88, 110] };   // WhatsApp add-on: +100/mo monthly, +80/mo annual (Professional WA €160 annual on landbot.io/pricing)
 const PLAN_COPY = {
   en: { free: ['Free', '100 chats/mo · full builder · WhatsApp test number'], starter: ['Starter', '500 chats/mo · 100 AI chats · 2 seats · web'], pro: ['Professional', '2,500 chats/mo · 300 AI chats · HubSpot, Salesforce, Pipedrive · no branding'],
     prowa: ['Professional + WhatsApp', '2,500 chats/mo · 500 AI chats · 1 WhatsApp number · CRM integrations'], biz: ['Business', 'Custom volume · several numbers · dedicated support · uptime SLA'],
@@ -1033,6 +1202,7 @@ function maybePlan(ex) {
 function planCard(force) {
   const p = force || pickPlan(), C = PLAN_COPY[LANG], [name, inc] = C[p];
   const price = p === 'biz' ? `<b style="font:700 22px/1 'DM Sans'">${esc(T.custom)}</b>`
+    : p === 'free' ? `<b style="font:700 26px/1 'DM Sans'">${PRICE.s}0</b>`
     : (() => { const a = p === 'starter' ? PRICE.starter[0] : p === 'pro' ? PRICE.pro[0] : PRICE.pro[0] + PRICE.wa[0], m = p === 'starter' ? PRICE.starter[1] : p === 'pro' ? PRICE.pro[1] : PRICE.pro[1] + PRICE.wa[1];
       return `<b style="font:700 26px/1 'DM Sans'">${PRICE.s}${a}</b><span class="awe-sub" style="display:inline">${esc(T.perMo)} · ${esc(T.annual)} · ${esc(T.monthlyP(PRICE.s + m))}</span>`; })();
   const card = h(`<div class="awe-card awe-est"><span class="awe-tag">${esc(T.planH)}</span>
